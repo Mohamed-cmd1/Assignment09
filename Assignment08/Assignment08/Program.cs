@@ -243,33 +243,34 @@ Shipment shipment1 = standardShipment;
 string originalAddress = shipment1.Destination.City;
 Shipment shipment3 = shipment1.ShallowCopy();
 DeliveryUtilities.PrintSeparator();
-Console.WriteLine("shallow copy");
+Console.WriteLine("\nshallow copy");
 DeliveryUtilities.PrintSeparator();
-Console.WriteLine($"Same Shipment Object : {ReferenceEquals(shipment1, shipment3)}");
-Console.WriteLine($"Same DeliveryAddress Object : {ReferenceEquals(shipment1.Destination, shipment3.Destination)}");
+Console.WriteLine($"\nSame Shipment Object : {ReferenceEquals(shipment1, shipment3)}");
+Console.WriteLine($"\nSame DeliveryAddress Object : {ReferenceEquals(shipment1.Destination, shipment3.Destination)}");
 
 Console.WriteLine("\nChanging copied shipment address...");
 
 shipment3.Destination.City = "Giza";
-Console.WriteLine($"Original Shipment Address : {shipment1.Destination.City}");
+Console.WriteLine($"\nOriginal Shipment Address : {shipment1.Destination.City}");
 shipment1.Destination.City = originalAddress;
 
 // Deep copy: new Shipment AND new DeliveryAddress
 Shipment shipment4 = shipment1.DeepCopy();
 DeliveryUtilities.PrintSeparator();
-Console.WriteLine("Deep copy");
+Console.WriteLine("\nDeep copy");
 DeliveryUtilities.PrintSeparator();
-Console.WriteLine($"Same Shipment Object : {ReferenceEquals(shipment1, shipment4)}");
-Console.WriteLine($"Same DeliveryAddress Object : {ReferenceEquals(shipment1.Destination, shipment4.Destination)}");
+Console.WriteLine($"\nSame Shipment Object : {ReferenceEquals(shipment1, shipment4)}");
+Console.WriteLine($"\nSame DeliveryAddress Object : {ReferenceEquals(shipment1.Destination, shipment4.Destination)}");
 
-Console.WriteLine("Changing copied shipment address...");
+Console.WriteLine("\nChanging copied shipment address...");
 shipment4.Destination.City = "Giza";
-Console.WriteLine($"Original Shipment Address : {shipment1.Destination.City}");
-Console.WriteLine($"Copied Shipment Address : {shipment4.Destination.City}");
+Console.WriteLine($"\nOriginal Shipment Address : {shipment1.Destination.City}");
+Console.WriteLine($"\nCopied Shipment Address : {shipment4.Destination.City}");
 
-Console.WriteLine($"Total Shipments Created : {Shipment.GetTotalShipmentsCreated()}");
+Console.WriteLine($"\nTotal Shipments Created : {Shipment.GetTotalShipmentsCreated()}");
 
 #endregion
+
 DeliveryUtilities.PrintSystemTitle();
 #region testing copy and reference assignment
 //Shipment copy01 = new Shipment(
